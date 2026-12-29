@@ -10,6 +10,8 @@ Identify signal peptides in protein sequences
 
 ## Description
 
+<img src="ziggypep-logo.jpg" width="256" align="right" />
+
 I want to make a free, unencumbered tool to
 identify signal peptides in protein sequences.
 The existing tools are either not open source,
