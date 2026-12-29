@@ -81,7 +81,7 @@ for my $infile (@ARGV) {
     my $pos = predict_signal_peptide_end( $aa );
     $have++ if $pos > 0;
     say join "\t", 
-      $seq->[0],,$pos, substr($aa, 0, $pos)
+      $seq->[0], $pos, substr($aa, 0, $pos)
         unless $pos<=0 && $opt{'s'};
   }
   msg("Found $have sig_peptide in",
