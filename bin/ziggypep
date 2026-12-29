@@ -95,12 +95,14 @@ sub load_fasta {
   my($fh) = @_;
   my @seq;
   while (<$fh>) {
-    chomp;
+    s/\r?\n\z//;
+    next if m/^\s*$/;
     if (m/^\s*>(\S+)/) {
       push @seq, [ $1, '' ];
     }
     else {
       @seq or err("Error parsing FASTA");
+      s/\s+//g;
       $seq[-1]->[1] .= uc($_);
     }
   }
