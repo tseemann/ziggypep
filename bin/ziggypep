@@ -76,7 +76,7 @@ for my $infile (@ARGV) {
   for my $seq (@$prots) {
     my $aa = substr( $seq->[1], 0, $SIGMAX );
     wrn($seq->[0],"has non-[$AMINO] chars - ${aa}...") if $aa =~ m/[^$AMINO]/;
-    $seq->[1] =~ s/[^$AMINO]/X/g;
+    $aa =~ s/[^$AMINO]/X/g;
     wrn($seq->[0],"does not start with M - ${aa}...") unless $aa =~ m/^M/i;
     my $pos = predict_signal_peptide_end( $aa );
     $have++ if $pos > 0;
