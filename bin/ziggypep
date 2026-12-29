@@ -150,7 +150,7 @@ sub predict_signal_peptide_end {
 #......................................................................................
 sub aa2hmp {
   my($aa) = @_;
-  $aa =~ tr/AFILMPVWCGNQSTUYHKRDEX/HHHHHHHHPPPPPPPPXSSSNN/;
+  $aa =~ tr/AFILMPVWCGNQSTUYHKRDEX/HHHHHHHHPPPPPPPPSSSNNX/;
   return $aa;
 }
 #......................................................................................
