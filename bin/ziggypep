@@ -48,9 +48,9 @@ sub citation {
 my %opt;
 sub msg { print STDERR "@_\n" unless $opt{'q'}; }
 sub wrn { msg("WARNING:", @_); }
-sub err { print STDERR "ERROR: @_\n"; exit(-1); }
+sub err { print STDERR "ERROR: @_\n"; exit(1); }
 #......................................................................................
-getopts('vhqCs', \%opt) or exit(-1);
+getopts('vhqCs', \%opt) or exit(1);
 $opt{'v'} and version();
 $opt{'C'} and citation();
 $opt{'h'} and usage(0);
