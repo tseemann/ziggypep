@@ -2,11 +2,9 @@
 use 5.32.0;
 use strict;
 use warnings;
-use List::Util qw(min max);
 use Getopt::Std;
 use File::Basename;
-use IO::Uncompress::AnyUncompress qw(anyuncompress $AnyUncompressError);
-use Data::Dumper;
+use IO::Uncompress::AnyUncompress qw($AnyUncompressError);
 
 #......................................................................................
 my $VERSION = "0.3.1";
@@ -67,9 +65,9 @@ for my $infile (@ARGV) {
     'MultiStream' => 1,  # in case it's block zipped
     'Transparent'  => 1, # allow non-compressed data 
   ) 
-  or err("Can't open: $infile");
+  or err("Can't open: $infile ($AnyUncompressError)");
 
-  my $prots = load_fasta($$unzip);
+  my $prots = load_fasta($unzip);
   @$prots or err("No sequences found in: $infile");
   my $have = 0;
   
