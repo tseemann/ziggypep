@@ -6,11 +6,11 @@
 
 # ziggypep
 
-Identify signal peptides in protein sequnces
+Identify signal peptides in protein sequences
 
 ## Description
 
-I want to make an free, unencumbered tool to
+I want to make a free, unencumbered tool to
 identify signal peptides in protein sequences.
 The existing tools are either not open source,
 require an academic licence, only have a 
@@ -67,12 +67,12 @@ PDKVVLYVSSEKFIQQFVSAAKAQNKTDF
 They can be compressed with `.gz` or `.bz2`.
 You can provide multiple files if you like.
 ```
-% ziggypep test/test.ffa.gz test/pos.faa test/neg.faa.bz2 
+% ziggypep test/test.faa.gz test/pos.faa test/neg.faa.bz2 
 ```
 
 ### Output
 
-Output is tab-separated 3 columnns with no header.
+Output is tab-separated 3 columns with no header.
 * Column 1 = sequence name, from the `>` FASTA header
 * Column 2 = length of signal peptide, 0 if none
 * Column 3 = signal peptide sequence, empty if none
@@ -90,7 +90,7 @@ WP_249063066.1  0
   -v       Print version and exit
   -C       Show citation and exit
   -q       No output while running, only errors
-  -s       Only print postive results
+  -s       Only print positive results
 ```
 
 ## Etymology
@@ -100,7 +100,7 @@ I like the name
 ["Ziggy"](https://en.wiktionary.org/wiki/Ziggy) - I have
 a family member with that name, I love 
 [David Bowie's](https://en.wikipedia.org/wiki/David_Bowie) 
-[Ziggy Stardust](https://en.wikipedia.org/wiki/Ziggy_Stardust_(character)),
+[Ziggy Stardust](https://en.wikipedia.org/wiki/Ziggy_Stardust_(character)).
 Also, it rhymes with 
 [Iggy Pop](https://en.wikipedia.org/wiki/Iggy_Pop)
 who is also a rock legend who worked with Bowie in
@@ -114,7 +114,7 @@ in the classic 1989 sci-fi series
 
 * [SignalP](https://github.com/fteufel/signalp-6.0)
 * [Phobius](https://phobius.sbc.su.se/data.html)
-* [Wikipredia](https://en.wikipedia.org/wiki/Signal_peptide)
+* [Wikipedia](https://en.wikipedia.org/wiki/Signal_peptide)
 
 ## Feedback
 

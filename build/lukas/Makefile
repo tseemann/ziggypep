@@ -4,10 +4,10 @@
 .DELETE_ON_ERROR:
 .ONESHELL:
 
-#1. Transmembrane proteins with signal peptides: `m [0-9].faa`
-#2. Transmembrane proteins without signal peptides:  `t[0-9].faa`
-#3. Non-transmembrane proteins with signal peptides : `s[0-9].faa`
-#4. Non-transmembrane proteins without signal pepti des: `g[0-9].faa`
+#1. Transmembrane proteins with signal peptides: `m[0-9].faa`
+#2. Transmembrane proteins without signal peptides: `t[0-9].faa`
+#3. Non-transmembrane proteins with signal peptides: `s[0-9].faa`
+#4. Non-transmembrane proteins without signal peptides: `g[0-9].faa`
 
 SHELL := bash
 CLASSES := m s t g

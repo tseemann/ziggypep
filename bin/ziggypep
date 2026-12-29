@@ -31,7 +31,7 @@ sub usage {
     "  -v       Print version and exit\n",
     "  -C       Show citation and exit\n",
     "  -q       No output while running, only errors\n",
-    "  -s       Only print postive results\n",
+    "  -s       Only print positive results\n",
     "HOMEPAGE\n  $URL\n",
     "END\n";
   exit($errcode);
