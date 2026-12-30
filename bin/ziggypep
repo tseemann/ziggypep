@@ -7,7 +7,7 @@ use File::Basename;
 use IO::Uncompress::AnyUncompress qw($AnyUncompressError);
 
 #......................................................................................
-my $VERSION = "0.4.0";
+my $VERSION = "0.4.1";
 my $EXE = basename($0);
 my $URL = 'https://github.com/tseemann/ziggypep';
 #......................................................................................
@@ -95,8 +95,10 @@ sub load_fasta {
   while (<$fh>) {
     s/\r?\n\z//;
     next if m/^\s*$/;
-    if (m/^\s*>(\S+)/) {
-      push @seq, [ $1, '' ];
+    if (m/^\s*>(.*)/) {
+      my ($id) = $1 =~ m/^(\S+)/;
+      defined $id or err("Empty FASTA header");
+      push @seq, [ $id, '' ];
     }
     else {
       @seq or err("Error parsing FASTA");
