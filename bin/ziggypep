@@ -7,7 +7,7 @@ use File::Basename;
 use IO::Uncompress::AnyUncompress qw($AnyUncompressError);
 
 #......................................................................................
-my $VERSION = "0.4.3";
+my $VERSION = "0.4.4";
 my $EXE = basename($0);
 my $URL = 'https://github.com/tseemann/ziggypep';
 #......................................................................................

@@ -51,12 +51,27 @@ setup () {
 @test "STDIN input" {
   run -0 "$exe" /dev/stdin < neg.faa.bz2
   [[ "$output" =~ "is $name" ]]
+  [[ "$output" =~ "CYOD_ECOLI" ]]
 }
 @test "Quiet mode -q" {
   run -0 "$exe" -q pos.faa
   [[ ! "$output" =~ "is $name" ]]
+  [[ "$output" =~ "PHL2_BACCE" ]]
 }
 @test "Signals only -s" {
   run -0 "$exe" -s pos.faa
   [[ ! "$output" =~ "LSHR_RAT" ]]
+  [[ "$output" =~ "PGH1_SHEEP" ]]
+}
+@test "TSV prediction output" {
+  run -0 "$exe" -q -s pos.faa
+  [[ "$output" =~ $'PGH1_SHEEP\t20\tMSRQSISLRFPLLLLLLSPS' ]]
+}
+@test "Empty FASTA header" {
+  run ! bash -c 'printf ">seq1\nMAAAA\n>\nMTTTT\n" | "$1" /dev/stdin' _ "$exe"
+  [[ "$output" =~ "ERROR" ]]
+}
+@test "Truncated gzip input" {
+  run ! bash -c 'head -c 100 test.faa.gz | "$1" /dev/stdin' _ "$exe"
+  [[ "$output" =~ "ERROR" ]]
 }
