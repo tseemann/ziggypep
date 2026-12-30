@@ -28,9 +28,7 @@ all : $(FAAS) POSITIVE.afa ARCHAEA.afa
 	--verbose --seqtype=protein
     
 %.faa : ALL.fasta
-	cat $< \
-	| paste - - \
-	| grep -F '|$*' \
+	grep -F '|$*' $< \
 	| tr "\t" "\n" \
 	| cut -c 1-$(LEN) \
 	> $@
