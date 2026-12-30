@@ -7,7 +7,7 @@ use File::Basename;
 use IO::Uncompress::AnyUncompress qw($AnyUncompressError);
 
 #......................................................................................
-my $VERSION = "0.4.1";
+my $VERSION = "0.4.2";
 my $EXE = basename($0);
 my $URL = 'https://github.com/tseemann/ziggypep';
 #......................................................................................
@@ -68,6 +68,7 @@ for my $infile (@ARGV) {
   or err("Can't open: $infile ($AnyUncompressError)");
 
   my $prots = load_fasta($unzip);
+  err("Error reading $infile: " . $unzip->error) if $unzip->error;
   @$prots or err("No sequences found in: $infile");
   my $have = 0;
   
