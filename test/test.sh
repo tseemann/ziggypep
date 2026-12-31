@@ -18,6 +18,7 @@ setup () {
 @test "Help" {
   run -0 "$exe" -h
   [[ "$output" =~ "peptide" ]]
+  [[ "$output" =~ "-t FLOAT" ]]
 }
 @test "Citation" {
   run -0 "$exe" -C
@@ -29,43 +30,55 @@ setup () {
 @test "Bad option" {
   run ! "$exe" --doesnotexist
 }
+@test "Bad threshold" {
+  run ! "$exe" -t notanumber pos.faa
+  [[ "$output" =~ "ERROR" ]]
+}
 @test "Null input" {
   run ! "$exe" /dev/null
   [[ "$output" =~ "ERROR" ]]
 }
 @test "Uncompressed input" {
   run -0 "$exe" pos.faa
-  [[ "$output" =~ "PHL2_BACCE" ]]
+  [[ "$output" =~ "P06279|POSITIVE|SP|clv=34" ]]
   [[ ! "$output" =~ "WARNING" ]]
 }
 @test "Gzipped input" {
   run -0 "$exe" test.faa.gz
   [[ "$output" =~ "WP_016198974.1" ]]
   [[ "$output" =~ "has non" ]]
+  [[ "$output" =~ "does not" ]]
 }
 @test "Bzipped input" {
   run -0 "$exe" neg.faa.bz2
-  [[ "$output" =~ "CYOD_ECOLI" ]]
-  [[ "$output" =~ "does not" ]]
+  [[ "$output" =~ "Q7PC63|POSITIVE|NO_SP" ]]
+  [[ ! "$output" =~ "WARNING" ]]
 }
 @test "STDIN input" {
   run -0 "$exe" /dev/stdin < neg.faa.bz2
   [[ "$output" =~ "is $name" ]]
-  [[ "$output" =~ "CYOD_ECOLI" ]]
+  [[ "$output" =~ "Q7PC63|POSITIVE|NO_SP" ]]
 }
 @test "Quiet mode -q" {
   run -0 "$exe" -q pos.faa
   [[ ! "$output" =~ "is $name" ]]
-  [[ "$output" =~ "PHL2_BACCE" ]]
+  [[ "$output" =~ "P06279|POSITIVE|SP|clv=34" ]]
 }
 @test "Signals only -s" {
   run -0 "$exe" -s pos.faa
-  [[ ! "$output" =~ "LSHR_RAT" ]]
-  [[ "$output" =~ "PGH1_SHEEP" ]]
+  [[ "$output" =~ "P06279|POSITIVE|SP|clv=34" ]]
+  run -0 "$exe" -s neg.faa.bz2
+  [[ ! "$output" =~ "Q7PC63|POSITIVE|NO_SP" ]]
+}
+@test "Threshold option -t" {
+  run -0 "$exe" -q -s -t 100 pos.faa
+  [[ -z "$output" ]]
+  run -0 "$exe" -q -s -t 3 pos.faa
+  [[ "$output" =~ "P06279|POSITIVE|SP|clv=34" ]]
 }
 @test "TSV prediction output" {
   run -0 "$exe" -q -s pos.faa
-  [[ "$output" =~ $'PGH1_SHEEP\t20\tMSRQSISLRFPLLLLLLSPS' ]]
+  [[ "$output" =~ $'P06279|POSITIVE|SP|clv=34\t34\tMLTFHRIIRKGWMFLLAFLLTALLFCPTGQPAKA' ]]
 }
 @test "Empty FASTA header" {
   run ! bash -c 'printf ">seq1\nMAAAA\n>\nMTTTT\n" | "$1" /dev/stdin' _ "$exe"

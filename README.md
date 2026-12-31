@@ -6,24 +6,29 @@
 
 # ziggypep
 
-Identify signal peptides in protein sequences
+Identify signal peptides in bacterial protein sequences
 
 ## Description
 
 <img src="ziggypep-logo.jpg" width="256" align="right" />
 
 I want to make a free, unencumbered tool to
-identify signal peptides in protein sequences.
+identify signal peptides in bacterial protein sequences.
 The existing tools are either not open source,
 require an academic licence, only have a 
 webserver, or not installable in Bioconda.
 
-Ziggypep uses a very simplistic method 
-which achieves
-1026/1320 (72%) on a 
-[positive test set](https://github.com/tseemann/ziggypep/blob/main/test/pos.faa)
-and 1234/1334 (93%) on a
-[negative test set](https://github.com/tseemann/ziggypep/blob/main/test/neg.faa.bz2).
+Ziggypep uses a fast, zero-dependency bacterial
+von Heijne (-13..+1) position weight matrix (PWM)
+with n-region charge and downstream hydropathy scoring.
+On a homology-reduced held-out bacterial test set
+(SignalP 6.0 Gram-positive and Gram-negative fold 2),
+it achieves:
+* **191/204 (93.6%)** sensitivity on the
+  [positive bacterial test set](https://github.com/tseemann/ziggypep/blob/main/test/pos.faa)
+  (**169/204, 82.8%** exact cleavage site accuracy)
+* **569/597 (95.3%)** specificity on the
+  [negative bacterial test set](https://github.com/tseemann/ziggypep/blob/main/test/neg.faa.bz2)
 
 ## Installation
 
@@ -36,27 +41,27 @@ conda install -c bioconda -c conda-forge ziggypep
 ```
 % ziggypep test/test.faa.gz
 
-WP_456262590.1  0
-WP_407478045.1  14      MDTLQAIILAIVEG
-WP_456262591.1  0
-WP_456262592.1  38      MKQLPTITDSYKKEVQKSVLSIILFFTVYFILILFSLA
-WP_249063066.1  0
-WP_016200366.1  0
-WP_078792968.1  20      MKKIAVLITMLMTGIIFAQV
+WP_016198972.1  0
+WP_271151124.1  0
+WP_016198970.1  0
+WP_016198969.1  0
+WP_456262584.1  20      MLKRIIVFAAAFAFSASVYS
+WP_016198967.1  0
 
 # only list those with signal peptides
 % ziggypep -s test/test.faa.gz
 
-WP_407478045.1  14      MDTLQAIILAIVEG
-WP_456262592.1  38      MKQLPTITDSYKKEVQKSVLSIILFFTVYFILILFSLA
-WP_078792968.1  20      MKKIAVLITMLMTGIIFAQV
+WP_456262584.1  20      MLKRIIVFAAAFAFSASVYS
+WP_078792965.1  19      MQKKYLLPAAIFCITVSYA
+WP_456262586.1  18      MNKLILLICSGIYTVSFA
+WP_078792968.1  18      MKKIAVLITMLMTGIIFA
 ```
 
 ## Usage
 
 ### Input
 
-You must provide protein FASTA files:
+You must provide bacterial protein FASTA files:
 ```
 >WP_016198972.1 
 MEQNITLVWENCLSFMRDNLNSIEEKEGVNKLDDSFDLL
@@ -79,20 +84,21 @@ Output is tab-separated 3 columns with no header.
 * Column 2 = length of signal peptide, 0 if none
 * Column 3 = signal peptide sequence, empty if none
 ```
-WP_407478045.1  14      MDTLQAIILAIVEG
-WP_456262591.1  0
-WP_456262592.1  38      MKQLPTITDSYKKEVQKSVLSIILFFTVYFILILFSLA
-WP_249063066.1  0
+WP_456262584.1  20      MLKRIIVFAAAFAFSASVYS
+WP_016198967.1  0
+WP_078792965.1  19      MQKKYLLPAAIFCITVSYA
+WP_016198966.1  0
 ```
 
 ### Options
 
 ```
-  -h       Print this help
-  -v       Print version and exit
-  -C       Show citation and exit
-  -q       No output while running, only errors
-  -s       Only print positive results
+  -h         Print this help
+  -v         Print version and exit
+  -C         Show citation and exit
+  -q         No output while running, only errors
+  -s         Only print positive results
+  -t FLOAT   Minimum score threshold (default 7)
 ```
 
 ## Etymology
