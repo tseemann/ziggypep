@@ -88,3 +88,8 @@ setup () {
   run ! bash -c 'head -c 100 test.faa.gz | "$1" /dev/stdin' _ "$exe"
   [[ "$output" =~ "ERROR" ]]
 }
+@test "DNA input" {
+  run ! bash -c 'printf ">dna1\nATGGCTAGCTAGCTAGCTAGCTAGCTAGCTAG\n" | "$1" /dev/stdin' _ "$exe"
+  [[ "$output" =~ "ERROR" ]]
+  [[ "$output" =~ "DNA" ]]
+}

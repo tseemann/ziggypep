@@ -8,7 +8,7 @@ use List::Util qw(min max);
 use IO::Uncompress::AnyUncompress qw($AnyUncompressError);
 
 #......................................................................................
-my $VERSION = "0.5.0";
+my $VERSION = "0.5.1";
 my $EXE = basename($0);
 my $URL = 'https://github.com/tseemann/ziggypep';
 #......................................................................................
@@ -83,6 +83,10 @@ for my $infile (@ARGV) {
   my $prots = load_fasta($unzip);
   err("Error reading $infile: " . $unzip->error) if $unzip->error;
   @$prots or err("No sequences found in: $infile");
+  for my $seq (@$prots) {
+    err("$infile appears to be DNA/RNA ($seq->[0]), please provide protein FASTA")
+      if looks_like_dna($seq->[1]);
+  }
   my $have = 0;
 
   for my $seq (@$prots) {
@@ -102,6 +106,14 @@ for my $infile (@ARGV) {
 msg("Done.");
 exit(0);
 
+#......................................................................................
+sub looks_like_dna {
+  my($s) = @_;
+  my $len = length($s);
+  return 0 if $len < 20;
+  my $nt = ($s =~ tr/ACGTUN//);
+  return ($nt / $len) >= 0.90;
+}
 #......................................................................................
 sub load_pwm {
   my($fh) = @_;
